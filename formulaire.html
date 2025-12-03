@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commander - Restaurant Le Délice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 107, 53, 0.15), transparent);
+      top: -250px;
+      right: -250px;
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(185, 43, 39, 0.15), transparent);
+      bottom: -200px;
+      left: -200px;
+      border-radius: 50%;
+      animation: float 15s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, 30px) scale(1.1); }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      width: 450px;
+      max-width: 95%;
+      position: relative;
+      z-index: 10;
+      animation: slideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes slideIn {
+      from { 
+        opacity: 0; 
+        transform: translateY(-30px) scale(0.95); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+      }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 10px;
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #ff6b35;
+    }
+
+    h2 {
+      text-align: center;
+      color: #666;
+      margin-bottom: 35px;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.2s; }
+    .form-group:nth-child(3) { animation-delay: 0.3s; }
+    .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px); }
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: "Poppins", Arial, sans-serif;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #ff6b35;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+    }
+
+    input[readonly] {
+      background: #f5f5f5;
+      cursor: not-allowed;
+      font-weight: 600;
+      color: #ff6b35;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23666' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      padding-right: 45px;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6b35, #b92b27);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .back-link:hover {
+      color: #ff6b35;
+      background: #f5f5f5;
+    }
+
+    .dish-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b35, #b92b27);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Success Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.show {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+      animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 40px;
+      animation: bounceIn 0.6s ease;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .modal h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    .modal p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, #ff6b35, #b92b27);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 35px 25px;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="logo">Le <span>Délice</span></div>
+    <h2>Passez votre commande</h2>
+
+    <form id="orderForm">
+      <div class="form-group">
+        <label>Plat sélectionné</label>
+        <span class="dish-badge">Votre choix</span>
+        <input type="text" id="plat" readonly>
+      </div>
+
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" id="nom" placeholder="Entrez votre nom complet" required>
+      </div>
+
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <input type="tel" id="tel" placeholder="Ex: 22 333 444" required pattern="[0-9\s]+">
+      </div>
+
+      <div class="form-group">
+        <label>Quantité</label>
+        <select id="quantite">
+          <option value="1">1 portion</option>
+          <option value="2">2 portions</option>
+          <option value="3">3 portions</option>
+          <option value="4">4 portions</option>
+          <option value="5">5 portions</option>
+        </select>
+      </div>
+
+      <button type="submit">Confirmer la commande ✓</button>
+    </form>
+
+    <div id="errorBox" style="margin-top:12px;color:red"></div>
+
+    <a href="index.html" class="back-link">← Retour au menu</a>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <div class="success-icon">✓</div>
+      <h3>Commande confirmée !</h3>
+      <p id="confirmMessage"></p>
+      <button class="modal-btn" onclick="goToMenu()">Retour au menu</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { addOrder } from './firebase-config.js';
+    // Auto-fill dish from URL
+    const params = new URLSearchParams(window.location.search);
+    const plat = params.get("plat");
+    if (plat) {
+      document.getElementById("plat").value = plat;
+    }
+
+    // If user came from cart checkout, prefill with cart items
+    const checkoutRaw = localStorage.getItem('checkoutCart');
+    let checkoutItems = null;
+    if (checkoutRaw) {
+      try { checkoutItems = JSON.parse(checkoutRaw); } catch(e){ checkoutItems = null; }
+    }
+    // If multiple items, show a summary in the form by replacing plat input with readonly list
+    if (checkoutItems && checkoutItems.length) {
+      document.getElementById('plat').value = checkoutItems.map(i=>i.plat+' x'+i.qty).join(', ');
+    }
+
+    // Form submission — save to Firestore
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const tel = document.getElementById("tel").value.trim();
+      const qte = parseInt(document.getElementById("quantite").value, 10) || 1;
+      const platVal = document.getElementById("plat").value || 'Plat inconnu';
+
+      // If checkoutItems exist, build a combined order with items array
+      let order;
+      if (checkoutItems && checkoutItems.length) {
+        order = {
+          name: nom,
+          phone: tel,
+          items: checkoutItems.map(i=>({ plat: i.plat, qty: i.qty, price: i.price })),
+          totalQuantity: checkoutItems.reduce((s,i)=>s+i.qty,0)
+        };
+        // clear checkout cart after preparing order
+        localStorage.removeItem('checkoutCart');
+        // Also remove main cart entries that were checked out
+        localStorage.removeItem('cart');
+      } else {
+        order = {
+          name: nom,
+          phone: tel,
+          quantity: qte,
+          dish: platVal
+        };
+      }
+
+        try {
+          // Save order to Firestore
+          const ref = await addOrder(order);
+          const message = `Merci ${nom} ! Votre commande (#${ref.id}) de ${qte} ${platVal}${qte > 1 ? 's' : ''} a été enregistrée. Nous vous contacterons au ${tel} dans quelques instants.`;
+          document.getElementById("confirmMessage").textContent = message;
+          document.getElementById("successModal").classList.add("show");
+          // Optionally reset form
+          document.getElementById('orderForm').reset();
+          if (platVal) document.getElementById('plat').value = platVal;
+        } catch (err) {
+          console.error('Error saving order:', err);
+          const errorBox = document.getElementById('errorBox');
+          const code = err && err.code;
+          const msgErr = err && err.message;
+
+          // If permissions error, save order locally and offer retry
+          if (code === 'permission-denied' || (msgErr && msgErr.includes('Missing or insufficient permissions'))) {
+            errorBox.innerHTML = "Erreur: permissions Firestore manquantes. La commande a été sauvegardée localement." +
+              " <button id='retryPendingBtn' class='modal-btn' style='margin-left:8px'>Réessayer l'envoi</button>" +
+              "<div style='margin-top:8px;font-size:13px;color:#333'>Code: <small>" + (code || '') + "</small></div>";
+            savePending(order);
+            // reset form UI
+            document.getElementById('orderForm').reset();
+            if (platVal) document.getElementById('plat').value = platVal;
+            const btn = document.getElementById('retryPendingBtn');
+            if (btn) btn.addEventListener('click', retryPendingOrders);
+          } else {
+            errorBox.textContent = 'Erreur lors de l\'enregistrement: ' + (msgErr || code || 'Erreur inconnue');
+            alert('Erreur lors de l\'enregistrement de la commande. Vérifiez la console.');
+          }
+        }
+    });
+
+    function goToMenu() {
+      window.location.href = "index.html";
+    }
+
+    // Save a failed order locally (localStorage) for later retry
+    function savePending(order) {
+      try {
+        const key = 'pendingOrders';
+        const arr = JSON.parse(localStorage.getItem(key) || '[]');
+        arr.push({ ...order, __savedAt: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(arr));
+        console.log('Order saved locally (pending):', order);
+      } catch (e) {
+        console.error('Failed to save pending order locally:', e);
+      }
+    }
+
+    // Try to resend pending orders saved in localStorage
+    async function retryPendingOrders() {
+      const key = 'pendingOrders';
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      const errorBox = document.getElementById('errorBox');
+      if (!arr.length) {
+        alert('Aucune commande en attente.');
+        return;
+      }
+      errorBox.textContent = 'Envoi des commandes en attente...';
+      const remaining = [];
+      for (const o of arr) {
+        try {
+          await addOrder({ name: o.name, phone: o.phone, quantity: o.quantity, dish: o.dish });
+        } catch (err) {
+          console.error('Failed sending pending order', err);
+          remaining.push(o);
+        }
+      }
+      if (remaining.length) {
+        localStorage.setItem(key, JSON.stringify(remaining));
+        errorBox.innerHTML = 'Certaines commandes n\'ont pas été envoyées. Réessayez plus tard.' +
+          "<div style='margin-top:8px'><button id='retryPendingBtn2' class='modal-btn'>Réessayer</button></div>";
+        document.getElementById('retryPendingBtn2').addEventListener('click', retryPendingOrders);
+      } else {
+        localStorage.removeItem(key);
+        errorBox.innerHTML = 'Toutes les commandes en attente ont été envoyées avec succès.';
+      }
+    }
+
+    // Close modal on backdrop click
+    document.getElementById("successModal").addEventListener("click", function(e) {
+      if (e.target === this) {
+        goToMenu();
+      }
+    });
+  </script>
+</body>
+</html>

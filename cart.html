@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panier — Le Délice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Poppins",Arial,sans-serif;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 50%,#0a0a0a 100%);min-height:100vh;padding:80px 20px 40px;position:relative;overflow-x:hidden}
+    body::before{content:"";position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,53,0.1),transparent);top:-250px;right:-250px;border-radius:50%;animation:float 20s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,30px) scale(1.1)}}
+    @keyframes slideInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    nav{position:fixed;top:0;width:100%;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);padding:15px 50px;display:flex;justify-content:space-between;align-items:center;z-index:1000;border-bottom:1px solid rgba(255,255,255,0.1)}
+    nav .logo{font-family:"Playfair Display",serif;font-size:24px;color:#fff;font-weight:700}
+    nav .logo span{color:#ff6b35}
+    nav a{color:#fff;text-decoration:none;font-size:14px;transition:color 0.3s ease}
+    nav a:hover{color:#ff6b35}
+    .back-btn{display:inline-block;margin-bottom:20px;color:#ff6b35;text-decoration:none;font-weight:600;font-size:14px;transition:color 0.3s ease}
+    .back-btn:hover{color:#b92b27}
+    .container{max-width:900px;margin:0 auto;background:rgba(255,255,255,0.98);padding:50px;border-radius:25px;box-shadow:0 20px 60px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.2);animation:slideInUp 0.6s ease;position:relative;z-index:10}
+    .container h2{font-family:"Playfair Display",serif;font-size:36px;margin-bottom:30px;color:#222;text-align:center}
+    .items-list{margin-bottom:30px}
+    .item{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #eee;animation:slideInUp 0.4s ease;transition:background 0.3s ease}
+    .item:hover{background:#f9f9f9}
+    .item-info{flex:1}
+    .item-title{font-weight:700;font-size:16px;color:#222;margin-bottom:5px}
+    .item-price{color:#ff6b35;font-size:14px;font-weight:600}
+    .item-controls{display:flex;gap:12px;align-items:center}
+    .item-qty{min-width:60px;text-align:center;font-weight:600;color:#222}
+    button{background:linear-gradient(135deg,#ff6b35,#b92b27);color:#fff;border:none;border-radius:20px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:13px;transition:all 0.3s ease;box-shadow:0 4px 12px rgba(255,107,53,0.2)}
+    button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,107,53,0.3)}
+    button:active{transform:translateY(0)}
+    .del-btn{background:#c4c4c4;color:#333}
+    .del-btn:hover{background:#b0b0b0}
+    .controls-qty{display:flex;gap:8px}
+    .qty-btn{padding:6px 12px;font-size:12px;border-radius:8px;min-width:36px}
+    .empty-msg{text-align:center;color:#999;font-size:16px;padding:40px;display:none}
+    .summary{margin-top:30px;padding-top:20px;border-top:2px solid #ff6b35;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+    .summary-total{font-weight:700;font-size:20px;color:#ff6b35}
+    .action-btns{display:flex;gap:16px;justify-content:flex-end;margin-top:30px}
+    .action-btns button{padding:14px 30px;font-size:15px;border-radius:30px}
+    .clear-btn{background:#c4c4c4;color:#333}
+    .clear-btn:hover{background:#b0b0b0}
+    .checkout-btn{background:linear-gradient(135deg,#4caf50,#2e7d32);min-width:180px}
+    .checkout-btn:hover{box-shadow:0 8px 20px rgba(76,175,80,0.3)}
+    @media(max-width:600px){nav{padding:15px 20px}.container{padding:30px 20px}.item{flex-direction:column;align-items:flex-start;gap:15px}.item-controls{width:100%}.action-btns{flex-direction:column}.action-btns button{width:100%}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Le <span>Délice</span></div>
+    <a href="index.html" style="color:#fff;text-decoration:none">← Retour au menu</a>
+  </nav>
+  <div class="container">
+    <h2>Votre Panier</h2>
+    <div class="items-list" id="items"></div>
+    <p class="empty-msg" id="emptyMsg">Votre panier est vide. <a href="index.html" style="color:#ff6b35;text-decoration:none">Retour au menu</a></p>
+    <div id="summaryContainer"></div>
+  </div>
+
+  <script>
+    function loadCart() { return JSON.parse(localStorage.getItem('cart') || '[]'); }
+    function saveCart(c) { localStorage.setItem('cart', JSON.stringify(c)); }
+
+    function render(){
+      const items = loadCart();
+      const container = document.getElementById('items');
+      const emptyMsg = document.getElementById('emptyMsg');
+      const summaryContainer = document.getElementById('summaryContainer');
+      
+      container.innerHTML = '';
+      summaryContainer.innerHTML = '';
+      
+      if(!items.length){
+        emptyMsg.style.display = 'block';
+        return;
+      }
+      emptyMsg.style.display = 'none';
+
+      let total = 0;
+      items.forEach((it, idx)=>{
+        const subtotal = (it.price || 0) * (it.qty || 1);
+        total += subtotal;
+        
+        const div = document.createElement('div'); div.className='item';
+        div.innerHTML = `
+          <div class="item-info">
+            <div class="item-title">${it.plat}</div>
+            <div class="item-price">${(it.price || 0).toFixed(2)} DT × ${it.qty}</div>
+          </div>
+          <div class="item-controls">
+            <div class="controls-qty">
+              <button class="qty-btn dec" data-idx='${idx}'>−</button>
+              <div class="item-qty">${it.qty}</div>
+              <button class="qty-btn inc" data-idx='${idx}'>+</button>
+            </div>
+            <button class="del-btn del" data-idx='${idx}'>Supprimer</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      const summaryDiv = document.createElement('div'); summaryDiv.className='summary';
+      summaryDiv.innerHTML = `<span>Total:</span><div class="summary-total">${total.toFixed(2)} DT</div>`;
+      summaryContainer.appendChild(summaryDiv);
+
+      const actionsDiv = document.createElement('div'); actionsDiv.className='action-btns';
+      const clearBtn = document.createElement('button'); clearBtn.className='clear-btn'; clearBtn.textContent = 'Vider le panier'; clearBtn.id='clearBtn';
+      const checkoutBtn = document.createElement('button'); checkoutBtn.className='checkout-btn'; checkoutBtn.textContent = 'Passer la commande'; checkoutBtn.id='checkoutBtn';
+      actionsDiv.appendChild(clearBtn);
+      actionsDiv.appendChild(checkoutBtn);
+      summaryContainer.appendChild(actionsDiv);
+
+      attachEventListeners();
+    }
+
+    function attachEventListeners(){
+      document.addEventListener('click', (e)=>{
+        if(e.target.matches('.inc')){
+          const idx = +e.target.dataset.idx; const c = loadCart(); c[idx].qty++; saveCart(c); render();
+        }
+        if(e.target.matches('.dec')){
+          const idx = +e.target.dataset.idx; const c = loadCart(); if(c[idx].qty>1) c[idx].qty--; else c.splice(idx,1); saveCart(c); render();
+        }
+        if(e.target.matches('.del')){
+          const idx = +e.target.dataset.idx; const c = loadCart(); c.splice(idx,1); saveCart(c); render();
+        }
+      });
+
+      const clearBtn = document.getElementById('clearBtn');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if(clearBtn) clearBtn.addEventListener('click', ()=>{ localStorage.removeItem('cart'); render(); });
+      if(checkoutBtn) checkoutBtn.addEventListener('click', ()=>{
+        const items = loadCart();
+        if(!items.length){ alert('Panier vide'); return; }
+        localStorage.setItem('checkoutCart', JSON.stringify(items));
+        window.location.href = 'formulaire.html';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{ render(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inscription — Le Délice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Poppins",Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 50%,#0a0a0a 100%);color:#333;position:relative;overflow-x:hidden}
+    body::before{content:"";position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,53,0.15),transparent);top:-250px;right:-250px;border-radius:50%;animation:float 20s ease-in-out infinite}
+    body::after{content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(185,43,39,0.15),transparent);bottom:-200px;left:-200px;border-radius:50%;animation:float 15s ease-in-out infinite reverse}
+    @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,30px) scale(1.1)}}
+    @keyframes slideInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    nav{position:fixed;top:0;width:100%;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);padding:15px 50px;display:flex;justify-content:space-between;align-items:center;z-index:1000;border-bottom:1px solid rgba(255,255,255,0.1)}
+    nav .logo{font-family:"Playfair Display",serif;font-size:24px;color:#fff;font-weight:700}
+    nav .logo span{color:#ff6b35}
+    nav a{color:#fff;text-decoration:none;font-size:14px;transition:color 0.3s ease}
+    nav a:hover{color:#ff6b35}
+    .spacer{height:80px}
+    .card{background:rgba(255,255,255,0.98);padding:50px 40px;border-radius:25px;box-shadow:0 20px 60px rgba(0,0,0,0.3);width:450px;max-width:95%;position:relative;z-index:10;animation:slideInUp 0.8s cubic-bezier(0.175,0.885,0.32,1.275);border:1px solid rgba(255,255,255,0.2)}
+    .card h1{font-family:"Playfair Display",serif;font-size:32px;margin-bottom:10px;color:#222;text-align:center}
+    .card-subtitle{text-align:center;color:#666;font-size:14px;margin-bottom:30px}
+    label{display:block;margin-top:15px;font-weight:600;color:#333;font-size:14px;letter-spacing:0.3px}
+    input{width:100%;padding:14px 18px;margin-top:6px;border:2px solid #e0e0e0;border-radius:12px;font-size:15px;font-family:"Poppins",Arial,sans-serif;transition:all 0.3s ease;background:#fafafa}
+    input:focus{outline:none;border-color:#ff6b35;background:#fff;box-shadow:0 0 0 4px rgba(255,107,53,0.1)}
+    button{margin-top:24px;width:100%;background:linear-gradient(135deg,#ff6b35,#b92b27);color:#fff;border:none;border-radius:50px;padding:16px;cursor:pointer;transition:all 0.4s ease;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:1px;box-shadow:0 10px 30px rgba(255,107,53,0.3);position:relative;overflow:hidden}
+    button::before{content:"";position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,0.2);transform:translate(-50%,-50%);transition:width 0.6s,height 0.6s}
+    button:hover::before{width:300px;height:300px}
+    button:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(255,107,53,0.4)}
+    .message{margin-top:16px;font-size:14px;padding:12px;border-radius:8px;line-height:1.5}
+    .message[style*="color: red"]{background:#ffe6e6;border-left:4px solid #ff6b35}
+    .message[style*="color: green"]{background:#e6ffe6;border-left:4px solid #4caf50}
+    .footer-link{text-align:center;margin-top:20px;font-size:13px;color:#666}
+    .footer-link a{color:#ff6b35;text-decoration:none;font-weight:600;transition:color 0.3s ease}
+    .footer-link a:hover{color:#b92b27}
+    @media(max-width:600px){nav{padding:15px 20px}.card{width:100%;padding:35px 25px}.card h1{font-size:26px}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Le <span>Délice</span></div>
+    <div style="display:flex;gap:20px">
+      <a href="index.html">Accueil</a>
+      <a href="login.html">Se connecter</a>
+    </div>
+  </nav>
+  <div class="spacer"></div>
+  <div class="card">
+    <h1>Créer un compte</h1>
+    <p class="card-subtitle">Rejoignez-nous et profitez de nos services</p>
+    <form id="signup-form">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="exemple@email.com" required />
+
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" minlength="6" placeholder="Au moins 6 caractères" required autocomplete="new-password" />
+
+      <label for="confirm">Confirmer le mot de passe</label>
+      <input id="confirm" type="password" minlength="6" placeholder="Confirmez votre mot de passe" required autocomplete="new-password" />
+
+      <button type="submit">S'inscrire</button>
+    </form>
+    <div class="message" id="msg"></div>
+    <p class="footer-link">Déjà inscrit ? <a href="login.html">Se connecter ici</a></p>
+  </div>
+
+  <script type="module">
+    import { signup, auth } from './firebase-config.js';
+
+    const form = document.getElementById('signup-form');
+    const msg = document.getElementById('msg');
+
+    // Debug: log auth object to ensure initialization
+    console.log('Firebase auth object:', auth);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      if (password !== confirm) {
+        msg.style.color = 'red';
+        msg.textContent = 'Les mots de passe ne correspondent pas.';
+        return;
+      }
+
+      try {
+        await signup(email, password);
+        msg.style.color = 'green';
+        msg.textContent = "Inscription réussie — redirection...";
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+      } catch (err) {
+        console.error('Signup error:', err);
+        msg.style.color = 'red';
+        // Map some common Firebase auth errors to friendly French messages
+        function mapAuthError(code, fallback) {
+          switch (code) {
+            case 'auth/operation-not-allowed':
+              return "Méthode d'authentification Email/Password désactivée — activez-la dans la console Firebase (Authentication → Sign-in method).";
+            case 'auth/email-already-in-use':
+              return "Cet email est déjà utilisé. Essayez de vous connecter ou utilisez un autre email.";
+            case 'auth/invalid-email':
+              return "Adresse e-mail invalide.";
+            case 'auth/weak-password':
+              return "Mot de passe trop faible — au moins 6 caractères requis.";
+            default:
+              return fallback || 'Erreur lors de l\'inscription.';
+          }
+        }
+
+        const code = err && err.code;
+        const human = mapAuthError(code, err && err.message);
+        msg.innerHTML = human + '<br><small>' + (code || '') + '</small>';
+      }
+    });
+  </script>
+</body>
+</html>

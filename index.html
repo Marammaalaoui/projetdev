@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Le Délice - Cuisine Authentique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #0a0a0a;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ======== NAVIGATION ======== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav .logo span {
+      color: #ff6b35;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ff6b35;
+    }
+
+    /* ======== HERO SECTION ======== */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, rgba(185, 43, 39, 0.85), rgba(21, 101, 192, 0.85)),
+                  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+      animation: pulse 15s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.2); opacity: 0.5; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 72px;
+      margin-bottom: 20px;
+      text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.5);
+      letter-spacing: 3px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 16px 45px;
+      background: #ff6b35;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 1px;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .cta-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.6);
+    }
+
+    /* ======== MENU SECTION ======== */
+    .menu-section {
+      background: #faf7f2;
+      padding: 100px 50px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .section-title h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 48px;
+      color: #222;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(to right, #ff6b35, #b92b27);
+      border-radius: 2px;
+    }
+
+    .section-title p {
+      color: #666;
+      font-size: 16px;
+      font-weight: 300;
+      margin-top: 20px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.15);
+    }
+
+    .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 15px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #ff6b35;
+      font-size: 24px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .order-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, #ff6b35, #b92b27);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 14px 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(185, 43, 39, 0.3);
+    }
+
+    /* Rating stars */
+    .rating { margin-top:12px; display:flex; align-items:center; gap:10px; }
+    .stars { display:inline-flex; gap:4px; }
+    .star { font-size:20px; color:#ddd; cursor:pointer; background:transparent; border:0; padding:0; }
+    .star.hover, .star.selected { color:#ffcc33; }
+    .rating .avg { font-weight:700; color:#222; }
+    .rating .count { color:#666; font-size:13px }
+
+    /* ======== FEATURES ======== */
+    .features {
+      background: #222;
+      padding: 80px 50px;
+      color: white;
+      text-align: center;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 50px;
+      max-width: 1000px;
+      margin: 50px auto 0;
+    }
+
+    .feature-item {
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .feature-item:nth-child(1) { animation-delay: 0.1s; }
+    .feature-item:nth-child(2) { animation-delay: 0.2s; }
+    .feature-item:nth-child(3) { animation-delay: 0.3s; }
+
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-item h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #ff6b35;
+    }
+
+    .feature-item p {
+      font-size: 14px;
+      color: #ccc;
+      font-weight: 300;
+    }
+
+    /* ======== FOOTER ======== */
+    footer {
+      background: #0a0a0a;
+      color: #999;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer a {
+      color: #ff6b35;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ======== RESPONSIVE ======== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .menu-section {
+        padding: 60px 20px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<script>
+  function loadCart(){ return JSON.parse(localStorage.getItem('cart')||'[]'); }
+  function saveCart(c){ localStorage.setItem('cart', JSON.stringify(c)); }
+  function updateCartNav(){
+    const link = document.getElementById('cartLink');
+    if(!link) return;
+    const count = loadCart().reduce((s,i)=>s+i.qty,0);
+    link.textContent = `Panier (${count})`;
+  }
+  function addToCartHandler(e){
+    e.preventDefault();
+    const btn = e.currentTarget;
+    const plat = btn.dataset.plat;
+    const price = parseFloat(btn.dataset.price)||0;
+    const cart = loadCart();
+    const existing = cart.find(x=>x.plat===plat);
+    if(existing) existing.qty++;
+    else cart.push({ plat, price, qty: 1 });
+    saveCart(cart);
+    updateCartNav();
+    btn.textContent = 'Ajouté ✓';
+    setTimeout(()=> btn.textContent = 'Ajouter au panier', 1200);
+  }
+  // initialize nav count on page load
+  updateCartNav();
+</script>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">Le <span>Délice</span></div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#features">À Propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="signup.html">Inscription</a></li>
+      <li><a href="login.html">Connexion</a></li>
+      <li><a href="cart.html" id="cartLink">Panier (0)</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Le Délice</h1>
+      <p>Une expérience culinaire inoubliable au cœur de Tozeur</p>
+      <a href="#menu" class="cta-btn">Découvrir Notre Menu</a>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-section" id="menu">
+    <div class="section-title">
+      <h2>Notre Menu</h2>
+      <p>Savourez nos spécialités préparées avec passion</p>
+    </div>
+
+    <div class="menu">
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/carbonara.svg" alt="Pâtes Carbonara">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Pâtes Carbonara</h3>
+          <p>Sauce crémeuse & fromage italien</p>
+          <span class="price">18 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Pâtes Carbonara" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Pâtes Carbonara" data-price="18" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/pizza.svg" alt="Pizza Margherita">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Pizza Margherita</h3>
+          <p>Tomates fraîches, basilic & mozzarella</p>
+          <span class="price">20 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Pizza Margherita" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Pizza Margherita" data-price="20" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/tacos.svg" alt="Tacos">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Tacos</h3>
+          <p>Viande ou poulet avec sauce maison</p>
+          <span class="price">14 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Tacos" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Tacos" data-price="14" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/salade.svg" alt="Salade César">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Salade César</h3>
+          <p>Poulet grillé, parmesan, croutons dorés</p>
+          <span class="price">15 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Salade César" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Salade César" data-price="15" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/hot_dog.svg" alt="hot dog">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Hot Dog</h3>
+          <p>Pain allongé (souvent brioché) fourré d'une saucisse cuite.</p>
+          <span class="price">10 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=hot dog" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Hot Dog" data-price="10" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/humbergeur.svg" alt="humbergeur">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Humbergeur</h3>
+          <p>Poulet grillé, fromage, sauce,frites</p>
+          <span class="price">13 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=humbergeur" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Humbergeur" data-price="13" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nouveaux plats ajoutés -->
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/risotto.svg" alt="Risotto aux champignons">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Risotto aux champignons</h3>
+          <p>Riz crémeux, champignons sauvages et parmesan</p>
+          <span class="price">22 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Risotto%20aux%20champignons" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Risotto aux champignons" data-price="22" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/entrecote.svg" alt="Entrecôte grillée">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Entrecôte grillée</h3>
+          <p>Viande maturée, sauce au poivre et légumes de saison</p>
+          <span class="price">35 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Entrec%C3%B4te%20grill%C3%A9e" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Entrecôte grillée" data-price="35" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/wrap.svg" alt="Wrap Falafel">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Wrap Falafel</h3>
+          <p>Falafel croustillant, salade fraîche et sauce tahini</p>
+          <span class="price">12 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Wrap%20Falafel" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Wrap Falafel" data-price="12" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/sushi.svg" alt="Sushi Assorti">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Sushi Assorti</h3>
+          <p>Assortiment de maki et nigiri, sauce soja et wasabi</p>
+          <span class="price">28 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Sushi%20Assorti" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Sushi Assorti" data-price="28" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/lasagnes.svg" alt="Lasagnes Maison">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Lasagnes Maison</h3>
+          <p>Bolognaise traditionnelle, béchamel onctueuse et mozzarella</p>
+          <span class="price">19 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Lasagnes%20Maison" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Lasagnes Maison" data-price="19" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img src="images/tarte_tatin.svg" alt="Tarte Tatin">
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-content">
+          <h3>Tarte Tatin</h3>
+          <p>Pomme caramélisée et pâte feuilletée maison</p>
+          <span class="price">9 DT</span>
+          <div style="display:flex;gap:8px">
+            <a href="formulaire.html?plat=Tarte%20Tatin" class="order-btn">Commander</a>
+            <button class="order-btn" data-plat="Tarte Tatin" data-price="9" onclick="addToCartHandler(event)">Ajouter au panier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 20px;">Pourquoi Nous Choisir</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">🍽️</span>
+        <h3>Qualité Premium</h3>
+        <p>Ingrédients frais et de qualité supérieure sélectionnés avec soin</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">⚡</span>
+        <h3>Livraison Rapide</h3>
+        <p>Commandez en ligne et recevez vos plats chauds en moins de 30 minutes</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">👨‍🍳</span>
+        <h3>Chefs Experts</h3>
+        <p>Une équipe passionnée qui prépare chaque plat avec amour et expertise</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>
+      📍 Tozeur, Tunisie | 📞 <a href="tel:22333444">22 333 444</a> | ✉ 
+      <a href="mailto:ledelice@food.tn">ledelice@food.tn</a> | 📷 
+      <a href="https://www.instagram.com/restauledelice/" target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+    </p>
+    <p style="margin-top: 15px; font-size: 12px;">© 2025 Restaurant Le Délice — Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    // Admin navigation removed — admin features disabled
+  </script>
+    const adminNav = document.getElementById('adminNav');
+    
+  <script>
+    // Rating system: store ratings in localStorage under 'ratings'
+    (function(){
+      function loadRatings(){
+        try{ return JSON.parse(localStorage.getItem('ratings')||'{}'); }catch(e){return {};}
+      }
+      function saveRatings(r){ localStorage.setItem('ratings', JSON.stringify(r)); }
+
+      function renderCardRatings(){
+        const ratings = loadRatings();
+        document.querySelectorAll('.card').forEach(card => {
+          const titleEl = card.querySelector('.card-content h3');
+          if(!titleEl) return;
+          const plat = titleEl.textContent.trim();
+          // create container if not exists
+          let container = card.querySelector('.rating');
+          if(!container){
+            container = document.createElement('div'); container.className = 'rating';
+            card.querySelector('.card-content').appendChild(container);
+          }
+          container.innerHTML = '';
+          const starsWrap = document.createElement('div'); starsWrap.className='stars';
+          for(let i=1;i<=5;i++){
+            const b = document.createElement('button'); b.className='star'; b.innerHTML='★'; b.dataset.value = i; b.title = i+' étoiles';
+            b.addEventListener('mouseover', ()=>{ b.classList.add('hover'); highlightStars(starsWrap, i); });
+            b.addEventListener('mouseout', ()=>{ removeHover(starsWrap); });
+            b.addEventListener('click', ()=>{ submitRating(plat, i); });
+            starsWrap.appendChild(b);
+          }
+          const avgSpan = document.createElement('div'); avgSpan.className='avg';
+          const countSpan = document.createElement('div'); countSpan.className='count';
+          container.appendChild(starsWrap);
+          container.appendChild(avgSpan);
+          container.appendChild(countSpan);
+
+          const data = ratings[plat];
+          if(data){
+            const avg = (data.total/data.count) || 0;
+            avgSpan.textContent = avg.toFixed(1) + ' ★';
+            countSpan.textContent = '('+data.count+' avis)';
+            // mark stars up to rounded avg
+            markSelected(starsWrap, Math.round(avg));
+          } else {
+            avgSpan.textContent = 'Pas encore évalué';
+            countSpan.textContent = '';
+          }
+        });
+      }
+
+      function markSelected(starsWrap, n){
+        const nodes = starsWrap.querySelectorAll('.star');
+        nodes.forEach((s,idx)=>{ if(idx < n) s.classList.add('selected'); else s.classList.remove('selected'); });
+      }
+      function highlightStars(starsWrap, n){
+        const nodes = starsWrap.querySelectorAll('.star');
+        nodes.forEach((s,idx)=>{ if(idx < n) s.classList.add('hover'); else s.classList.remove('hover'); });
+      }
+      function removeHover(starsWrap){ starsWrap.querySelectorAll('.star').forEach(s=>s.classList.remove('hover')); }
+
+      function submitRating(plat, value){
+        const ratings = loadRatings();
+        if(!ratings[plat]) ratings[plat] = { count:0, total:0 };
+        ratings[plat].count += 1;
+        ratings[plat].total += value;
+        saveRatings(ratings);
+        renderCardRatings();
+      }
+
+      // initialize on DOM ready
+      document.addEventListener('DOMContentLoaded', ()=>{
+        renderCardRatings();
+      });
+      // expose for debugging
+      window.__ratings = { load: loadRatings, save: saveRatings };
+    })();
+  </script>
+
